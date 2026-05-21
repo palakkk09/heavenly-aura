@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavenly Aura Creations | Holistic Energy Healing by Shilpa</title>
+    <meta name="description" content="Heavenly Aura Creations — Reiki Master, Angel Healing, Chakra Balancing, Tarot Reading & more. Book a healing session with Shilpa today.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --white:        #ffffff;
+            --cream:        #faf8f5;
+            --light-lav:    #f2eef8;
+            --lavender:     #e8dff5;
+            --soft-purple:  #9b7ec8;
+            --deep-purple:  #6b4c9a;
+            --gold:         #c9a84c;
+            --light-gold:   #f5edd6;
+            --text-dark:    #2c2c3e;
+            --text-med:     #5a5a7a;
+            --text-light:   #8a8aab;
+            --border:       rgba(155,126,200,0.2);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed; inset: 0; background: white;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity .5s, visibility .5s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-inner {
+            text-align: center;
+        }
+        .loader-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem; color: var(--deep-purple);
+            animation: loaderPulse 1.6s ease-in-out infinite;
+        }
+        .loader-dot {
+            display: flex; gap: 8px; justify-content: center; margin-top: 16px;
+        }
+        .loader-dot span {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--gold); animation: dotBounce 1.2s ease-in-out infinite;
+        }
+        .loader-dot span:nth-child(2) { animation-delay: .2s; }
+        .loader-dot span:nth-child(3) { animation-delay: .4s; }
+        @keyframes loaderPulse { 0%,100%{opacity:.4;transform:scale(.97)} 50%{opacity:1;transform:scale(1.03)} }
+        @keyframes dotBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            height: 78px; z-index: 1000;
+            background: rgba(255,255,255,.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 24px rgba(107,76,154,.07);
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            transition: box-shadow .3s;
+        }
+        .navbar.scrolled { box-shadow: 0 4px 32px rgba(107,76,154,.13); }
+        .nav-logo { line-height: 1.15; text-decoration: none; }
+        .nav-logo-main {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem; font-weight: 600;
+            color: var(--deep-purple); letter-spacing: .5px;
+        }
+        .nav-logo-sub {
+            display: block;
+            font-size: .62rem; letter-spacing: 3.5px;
+            text-transform: uppercase; color: var(--gold);
+        }
+        .nav-links { display: flex; list-style: none; gap: 32px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-med);
+            font-size: .95rem; letter-spacing: .4px;
+            position: relative; transition: color .3s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 1px; background: var(--gold); transition: width .3s;
+        }
+        .nav-links a:hover { color: var(--deep-purple); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--deep-purple) !important;
+            color: white !important;
+            padding: 10px 24px !important;
+            border-radius: 30px;
+            transition: background .3s, transform .2s !important;
+        }
+        .nav-cta:hover { background: var(--gold) !important; transform: translateY(-1px) !important; }
+        .nav-cta::after { display: none !important; }
+        .hamburger {
+            display: none; flex-direction: column;
+            gap: 5px; cursor: pointer; padding: 4px;
+        }
+        .hamburger span {
+            display: block; width: 26px; height: 2px;
+            background: var(--deep-purple); border-radius: 2px; transition: all .3s;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none; position: fixed;
+            top: 78px; left: 0; width: 100%;
+            background: white; z-index: 998;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 12px 30px rgba(0,0,0,.08);
+            padding: 20px 5% 28px;
+            animation: slideDown .3s ease;
+        }
+        .mobile-menu.open { display: block; }
+        @keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu ul li a {
+            display: block; padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-med); text-decoration: none;
+            font-size: 1rem; transition: color .3s;
+        }
+        .mobile-menu ul li:last-child a { border-bottom: none; }
+        .mobile-menu ul li a:hover { color: var(--deep-purple); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(140deg, #fdfbff 0%, #f5f0fc 45%, #fdf8f0 100%);
+            display: flex; align-items: center;
+            padding: 110px 5% 80px;
+            position: relative; overflow: hidden;
+        }
+        .hero-orb-1 {
+            position: absolute; top: -20%; right: -10%;
+            width: 650px; height: 650px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(155,126,200,.13) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-orb-2 {
+            position: absolute; bottom: -20%; left: -10%;
+            width: 500px; height: 500px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,168,76,.10) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center; position: relative; z-index: 1;
+        }
+        .hero-text { display: flex; flex-direction: column; gap: 26px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: var(--light-lav); border: 1px solid var(--border);
+            padding: 8px 18px; border-radius: 30px;
+            font-size: .78rem; color: var(--soft-purple);
+            letter-spacing: 1.5px; text-transform: uppercase; width: fit-content;
+        }
+        .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.9rem; font-weight: 500;
+            line-height: 1.14; color: var(--text-dark);
+        }
+        .hero-title em { color: var(--deep-purple); font-style: italic; }
+        .hero-sub {
+            font-size: 1.05rem; color: var(--text-med);
+            line-height: 1.85; font-weight: 300; max-width: 480px;
+        }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--deep-purple); color: white;
+            padding: 14px 32px; border-radius: 40px;
+            text-decoration: none; font-size: .95rem;
+            border: 2px solid var(--deep-purple);
+            display: inline-block; transition: all .3s;
+        }
+        .btn-primary:hover {
+            background: transparent; color: var(--deep-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(107,76,154,.22);
+        }
+        .btn-outline {
+            background: transparent; color: var(--deep-purple);
+            padding: 14px 32px; border-radius: 40px;
+            text-decoration: none; font-size: .95rem;
+            border: 2px solid var(--deep-purple);
+            display: inline-block; transition: all .3s;
+        }
+        .btn-outline:hover { background: var(--deep-purple); color: white; transform: translateY(-2px); }
+        .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem; font-weight: 600;
+            color: var(--deep-purple); line-height: 1;
+        }
+        .stat-lbl { font-size: .78rem; color: var(--text-light); margin-top: 2px; }
+
+        /* Hero Image */
+        .hero-img-wrap { position: relative; }
+        .hero-img-blob {
+            border-radius: 50% 60% 60% 50% / 45% 45% 60% 55%;
+            overflow: hidden; aspect-ratio: 4/5;
+            max-height: 570px;
+        }
+        .hero-img-blob img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-card {
+            position: absolute; background: white;
+            border-radius: 16px; padding: 14px 18px;
+            box-shadow: 0 10px 40px rgba(107,76,154,.15);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .hero-card.c1 { bottom: 10%; left: -14%; }
+        .hero-card.c2 { top: 14%; right: -10%; }
+        .card-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; flex-shrink: 0;
+        }
+        .card-icon.lav { background: var(--light-lav); }
+        .card-icon.gld { background: var(--light-gold); }
+        .card-txt strong { display: block; font-size: .92rem; color: var(--text-dark); }
+        .card-txt span { font-size: .72rem; color: var(--text-light); }
+
+        /* ===== COMMON SECTION ===== */
+        section { padding: 88px 5%; }
+        .sec-inner { max-width: 1200px; margin: 0 auto; }
+        .sec-hd { text-align: center; margin-bottom: 58px; }
+        .sec-tag {
+            display: inline-block; font-size: .73rem;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 10px;
+        }
+        .sec-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.75rem; font-weight: 500;
+            color: var(--text-dark); line-height: 1.2; margin-bottom: 14px;
+        }
+        .sec-title em { color: var(--deep-purple); font-style: italic; }
+        .sec-desc { font-size: .98rem; color: var(--text-med); line-height: 1.85; max-width: 550px; margin: 0 auto; }
+        .divider { width: 48px; height: 2px; background: linear-gradient(to right, var(--gold), var(--soft-purple)); margin: 18px auto; }
+
+        /* ===== ABOUT ===== */
+        #about { background: var(--cream); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 70px; align-items: center;
+        }
+        .about-img-wrap { position: relative; }
+        .about-img {
+            width: 100%; border-radius: 22px;
+            aspect-ratio: 3/4; object-fit: cover; display: block;
+        }
+        .about-badge {
+            position: absolute; bottom: -18px; right: -18px;
+            background: var(--deep-purple); color: white;
+            padding: 20px 22px; border-radius: 16px; text-align: center;
+        }
+        .about-badge .b-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem; font-weight: 600;
+            display: block; line-height: 1;
+        }
+        .about-badge .b-lbl { font-size: .72rem; opacity: .85; letter-spacing: 1px; }
+        .about-text { display: flex; flex-direction: column; gap: 20px; }
+        .about-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem; font-weight: 500;
+            color: var(--text-dark); line-height: 1.25;
+        }
+        .about-text h2 em { color: var(--deep-purple); font-style: italic; }
+        .about-text p { font-size: .97rem; color: var(--text-med); line-height: 1.88; }
+        .about-quals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+        .qual {
+            display: flex; align-items: center; gap: 10px;
+            font-size: .88rem; color: var(--text-med);
+        }
+        .qual-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+        /* ===== SERVICES ===== */
+        #services { background: white; }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 26px;
+        }
+        .svc-card {
+            background: var(--cream); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px 26px;
+            transition: all .35s; position: relative; overflow: hidden;
+        }
+        .svc-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(to right, var(--soft-purple), var(--gold));
+            transform: scaleX(0); transform-origin: left; transition: transform .35s;
+        }
+        .svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(107,76,154,.12); background: white; }
+        .svc-card:hover::before { transform: scaleX(1); }
+        .svc-icon {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: var(--light-lav); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 18px;
+        }
+        .svc-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem; font-weight: 600;
+            color: var(--text-dark); margin-bottom: 10px;
+        }
+        .svc-desc { font-size: .88rem; color: var(--text-med); line-height: 1.78; }
+
+        /* ===== CONSULTATION ===== */
+        #consultation { background: linear-gradient(140deg, #f8f4fe 0%, #fdf8f0 100%); }
+        .price-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 32px; max-width: 780px; margin: 0 auto;
+        }
+        .price-card {
+            background: white; border-radius: 24px;
+            padding: 40px 34px; text-align: center;
+            border: 2px solid var(--border); transition: all .35s;
+            position: relative;
+        }
+        .price-card.featured {
+            border-color: var(--soft-purple);
+            box-shadow: 0 20px 60px rgba(107,76,154,.16);
+        }
+        .price-card.featured::before {
+            content: 'Most Popular';
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: var(--deep-purple); color: white;
+            font-size: .72rem; padding: 5px 18px;
+            border-radius: 20px; letter-spacing: 1px; white-space: nowrap;
+        }
+        .price-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(107,76,154,.15); }
+        .price-icon { font-size: 2.4rem; margin-bottom: 14px; }
+        .price-lbl { font-size: .76rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
+        .price-amt {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem; font-weight: 600; color: var(--deep-purple); line-height: 1;
+        }
+        .price-amt .cur { font-size: 1.5rem; vertical-align: super; }
+        .price-dur { font-size: .87rem; color: var(--text-light); margin: 8px 0 24px; }
+        .price-feats {
+            list-style: none; text-align: left;
+            margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .price-feats li {
+            font-size: .88rem; color: var(--text-med);
+            display: flex; align-items: flex-start; gap: 10px;
+        }
+        .price-feats li::before { content: '✦'; color: var(--gold); font-size: .68rem; flex-shrink: 0; margin-top: 4px; }
+        .btn-book {
+            display: block; width: 100%; text-align: center;
+            padding: 13px; border-radius: 40px; font-size: .93rem;
+            text-decoration: none; transition: all .3s;
+            border: 2px solid var(--deep-purple); color: var(--deep-purple);
+        }
+        .btn-book:hover,
+        .price-card.featured .btn-book {
+            background: var(--deep-purple); color: white;
+        }
+        .price-card.featured .btn-book:hover { background: var(--gold); border-color: var(--gold); }
+
+        /* ===== VIDEOS ===== */
+        #videos { background: var(--cream); }
+        .videos-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 26px;
+        }
+        .vid-card {
+            background: white; border-radius: 18px; overflow: hidden;
+            border: 1px solid var(--border); transition: all .35s;
+        }
+        .vid-card:hover { transform: translateY(-5px); box-shadow: 0 16px 44px rgba(107,76,154,.13); }
+        .vid-thumb {
+            position: relative; aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--light-lav), var(--light-gold));
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .vid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .play-btn {
+            position: absolute; width: 52px; height: 52px;
+            background: rgba(255,255,255,.95); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,.16); transition: transform .3s;
+        }
+        .play-btn::after {
+            content: ''; width: 0; height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 17px solid var(--deep-purple);
+            margin-left: 4px;
+        }
+        .vid-card:hover .play-btn { transform: scale(1.1); }
+        .vid-info { padding: 20px 22px; }
+        .vid-tag { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .vid-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+        .vid-desc { font-size: .84rem; color: var(--text-light); line-height: 1.6; }
+        .vid-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+        .vid-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--deep-purple); }
+        .vid-btn {
+            background: var(--deep-purple); color: white;
+            border: none; padding: 8px 18px;
+            border-radius: 20px; font-size: .8rem;
+            cursor: pointer; transition: background .3s; font-family: 'Lato', sans-serif;
+        }
+        .vid-btn:hover { background: var(--gold); }
+        .vid-cta-row { text-align: center; margin-top: 44px; }
+        .vid-cta-row p { color: var(--text-med); font-size: .95rem; margin-bottom: 16px; }
+
+        /* ===== TESTIMONIALS ===== */
+        #testimonials { background: white; }
+        .testi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 26px;
+        }
+        .testi-card {
+            background: var(--cream); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px;
+        }
+        .stars { color: var(--gold); font-size: .95rem; letter-spacing: 3px; margin-bottom: 12px; }
+        .testi-text { font-size: .93rem; color: var(--text-med); line-height: 1.82; font-style: italic; margin-bottom: 20px; }
+        .testi-auth { display: flex; align-items: center; gap: 12px; }
+        .auth-av {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--soft-purple), var(--gold));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: .95rem; flex-shrink: 0;
+        }
+        .auth-name { font-weight: 700; font-size: .92rem; color: var(--text-dark); }
+        .auth-from { font-size: .78rem; color: var(--text-light); }
+
+        /* ===== CONTACT ===== */
+        #contact { background: linear-gradient(140deg, #f8f4fe 0%, #fdf8f0 100%); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+        .contact-left { display: flex; flex-direction: column; gap: 28px; }
+        .contact-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 500; line-height: 1.28; color: var(--text-dark); }
+        .contact-left h2 em { color: var(--deep-purple); font-style: italic; }
+        .contact-left p { font-size: .97rem; color: var(--text-med); line-height: 1.85; }
+        .cinfo { display: flex; flex-direction: column; gap: 18px; }
+        .cinfo-item { display: flex; align-items: flex-start; gap: 14px; }
+        .cinfo-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            background: var(--light-lav); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.1rem; flex-shrink: 0;
+        }
+        .cinfo-lbl { font-size: .76rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-bottom: 3px; }
+        .cinfo-val { font-size: .96rem; color: var(--text-dark); text-decoration: none; }
+        .cinfo-val:hover { color: var(--deep-purple); }
+        .social-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .social-pill {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 20px; border-radius: 30px;
+            text-decoration: none; font-size: .84rem;
+            border: 1px solid var(--border); background: white;
+            color: var(--text-med); transition: all .3s;
+        }
+        .social-pill:hover { background: var(--deep-purple); color: white; border-color: var(--deep-purple); }
+
+        /* Form */
+        .contact-form {
+            background: white; border-radius: 24px;
+            padding: 40px; box-shadow: 0 10px 44px rgba(107,76,154,.08);
+        }
+        .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; color: var(--text-dark); margin-bottom: 26px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-grp { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+        .form-grp label { font-size: .8rem; color: var(--text-med); letter-spacing: .4px; }
+        .form-grp input,
+        .form-grp select,
+        .form-grp textarea {
+            border: 1.5px solid var(--border); border-radius: 12px;
+            padding: 12px 15px; font-family: 'Lato', sans-serif;
+            font-size: .93rem; color: var(--text-dark);
+            background: var(--cream); outline: none; width: 100%;
+            transition: border-color .3s, background .3s;
+        }
+        .form-grp input:focus,
+        .form-grp select:focus,
+        .form-grp textarea:focus { border-color: var(--soft-purple); background: white; }
+        .form-grp textarea { resize: vertical; min-height: 115px; }
+        .form-submit {
+            width: 100%; background: var(--deep-purple); color: white;
+            padding: 15px; border: none; border-radius: 40px;
+            font-family: 'Lato', sans-serif; font-size: 1rem;
+            cursor: pointer; letter-spacing: .4px; transition: all .3s;
+        }
+        .form-submit:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 26px rgba(201,168,76,.3); }
+        .form-success {
+            display: none; text-align: center; padding: 18px;
+            background: var(--light-lav); border-radius: 12px;
+            color: var(--deep-purple); font-size: .93rem; margin-top: 14px; line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--text-dark); color: white; padding: 52px 5% 28px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px; padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: white; font-weight: 500; }
+        .footer-tagline { font-size: .83rem; color: rgba(255,255,255,.5); margin-top: 10px; line-height: 1.75; }
+        .footer-col h4 { font-size: .75rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-col ul li a { color: rgba(255,255,255,.58); text-decoration: none; font-size: .88rem; transition: color .3s; }
+        .footer-col ul li a:hover { color: var(--gold); }
+        .footer-bot { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 14px; }
+        .footer-bot p { font-size: .8rem; color: rgba(255,255,255,.38); }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .wa-float {
+            position: fixed; bottom: 28px; right: 28px;
+            width: 58px; height: 58px; background: #25D366;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; text-decoration: none;
+            box-shadow: 0 4px 22px rgba(37,211,102,.42);
+            z-index: 997; transition: transform .3s;
+        }
+        .wa-float:hover { transform: scale(1.12); }
+        .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+        /* ===== FADE-UP ANIMATION ===== */
+        .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.1rem; }
+            .hero-card.c1 { left: -4%; }
+            .hero-card.c2 { right: -4%; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; }
+            .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 36px; }
+            .hero-img-wrap { order: -1; max-width: 300px; margin: 0 auto; }
+            .hero-badge { margin: 0 auto; }
+            .hero-btns { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-card { display: none; }
+            .hero-title { font-size: 2.6rem; }
+            .hero-sub { margin: 0 auto; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img-wrap { max-width: 380px; margin: 0 auto 20px; }
+            .about-badge { right: 8px; bottom: -14px; }
+            .price-grid { grid-template-columns: 1fr; max-width: 360px; }
+            .price-card.featured { margin-top: 24px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .sec-title { font-size: 2.2rem; }
+        }
+        @media (max-width: 480px) {
+            section { padding: 68px 5%; }
+            .hero-title { font-size: 2rem; }
+            .sec-title { font-size: 1.9rem; }
+            .about-quals { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; }
+            .footer-bot { flex-direction: column; text-align: center; }
+            .contact-form { padding: 24px 18px; }
+            .navbar { padding: 0 4%; }
+            .hero { padding: 100px 4% 70px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-inner">
+        <div class="loader-logo">Heavenly Aura</div>
+        <div class="loader-dot"><span></span><span></span><span></span></div>
+    </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/918319479345" target="_blank" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <a class="nav-logo" href="#home">
+        <span class="nav-logo-main">Heavenly Aura</span>
+        <span class="nav-logo-sub">Creations</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#consultation">Consult</a></li>
+        <li><a href="#contact" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="#home" class="mm-link">Home</a></li>
+        <li><a href="#about" class="mm-link">About Shilpa</a></li>
+        <li><a href="#services" class="mm-link">Services</a></li>
+        <li><a href="#consultation" class="mm-link">Consultation</a></li>
+        <li><a href="#contact" class="mm-link">Contact &amp; Book</a></li>
+    </ul>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Certified Reiki Master &amp; Energy Healer
+            </div>
+            <h1 class="hero-title">
+                Heal Your Soul,<br>
+                <em>Reclaim Your Light</em>
+            </h1>
+            <p class="hero-sub">
+                Welcome to Heavenly Aura Creations — a sacred space for holistic healing, energy restoration, and spiritual transformation. Let your journey to inner peace begin here.
+            </p>
+            <div class="hero-btns">
+                <a href="#consultation" class="btn-primary">Book a Session</a>
+                <a href="#services" class="btn-outline">Explore Healing</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">5+</div>
+                    <div class="stat-lbl">Years of Healing</div>
+                </div>
+                <div>
+                    <div class="stat-num">100+</div>
+                    <div class="stat-lbl">Lives Touched</div>
+                </div>
+                <div>
+                    <div class="stat-num">10+</div>
+                    <div class="stat-lbl">Healing Modalities</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-img-wrap">
+            <div class="hero-img-blob">
+                <img src="buddha.jpg" alt="Heavenly Aura — Healing Energy">
+            </div>
+            <div class="hero-card c1">
+                <div class="card-icon lav">&#9775;</div>
+                <div class="card-txt">
+                    <strong>Chakra Balancing</strong>
+                    <span>Restore your energy flow</span>
+                </div>
+            </div>
+            <div class="hero-card c2">
+                <div class="card-icon gld">&#9728;</div>
+                <div class="card-txt">
+                    <strong>Reiki Master</strong>
+                    <span>Certified &amp; Experienced</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+    <div class="sec-inner">
+        <div class="about-grid">
+            <div class="about-img-wrap fade-up">
+                <img class="about-img" src="shilpa.jpeg" alt="Shilpa — Healer">
+                <div class="about-badge">
+                    <span class="b-num">5+</span>
+                    <span class="b-lbl">Years of Practice</span>
+                </div>
+            </div>
+            <div class="about-text fade-up">
+                <div class="sec-tag">About Shilpa</div>
+                <h2>A Healer Born From<br><em>Her Own Healing</em></h2>
+                <p>Hi, I am Shilpa.</p>
+                <p>I have been in the healing field for more than 5 years, helping people through spiritual and energy healing practices. My journey with healing became much deeper and more meaningful after I experienced the loss of my son. During one of the most difficult phases of my life, healing helped me find strength, peace, and the courage to move forward.</p>
+                <p>It supported me emotionally, mentally, and physically, and slowly helped me stand strong again. Through this journey, I truly understood the real importance and power of healing — not just as a practice, but as a way to transform pain into strength and hope.</p>
+                <p>Today, my purpose is to help others understand the value of healing and guide them toward positivity, balance, and inner peace. I want to support people in overcoming their emotional struggles, stress, fears, and life challenges so they can heal, grow, and live a happier life.</p>
+                <p>I believe that with the right guidance, energy, and intention, healing can bring light even into the darkest moments of life.</p>
+                <div class="about-quals">
+                    <div class="qual"><span class="qual-dot"></span> Certified Reiki Master</div>
+                    <div class="qual"><span class="qual-dot"></span> Lama Fera Practitioner</div>
+                    <div class="qual"><span class="qual-dot"></span> Angel Healing Expert</div>
+                    <div class="qual"><span class="qual-dot"></span> Tarot Card Reader</div>
+                    <div class="qual"><span class="qual-dot"></span> Chakra Specialist</div>
+                    <div class="qual"><span class="qual-dot"></span> Aura Cleansing Master</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+    <div class="sec-inner">
+        <div class="sec-hd fade-up">
+            <span class="sec-tag">What I Offer</span>
+            <h2 class="sec-title">Sacred <em>Healing</em> Services</h2>
+            <div class="divider"></div>
+            <p class="sec-desc">Each healing session is lovingly crafted to restore balance, clear blockages, and awaken your innate capacity for healing and joy.</p>
+        </div>
+        <div class="services-grid">
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9775;</div>
+                <div class="svc-name">Reiki Healing</div>
+                <p class="svc-desc">As a certified Reiki Master, I channel universal life force energy through gentle touch to activate your body's natural ability to heal emotionally, mentally, and physically. Experience deep relaxation and profound restoration.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9654;</div>
+                <div class="svc-name">Lama Fera Healing</div>
+                <p class="svc-desc">A powerful Buddhist healing modality using sacred symbols and prayers to dissolve deep-rooted negativity, trauma, and karmic imbalances at the soul level, bringing lasting inner peace.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9728;</div>
+                <div class="svc-name">Angel Healing</div>
+                <p class="svc-desc">Connect with the divine angelic realm to receive love, guidance, and healing energy from your guardian angels, bringing comfort, clarity, and a sense of divine protection to your life.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#10024;</div>
+                <div class="svc-name">Aura Cleansing</div>
+                <p class="svc-desc">Purify and strengthen your energetic field by removing accumulated negative energies, psychic debris, and emotional residue that dim your natural radiance and vitality.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9670;</div>
+                <div class="svc-name">Chakra Balancing</div>
+                <p class="svc-desc">Align and harmonize your seven energy centers to restore the free flow of life force, promoting vibrant health, emotional stability, mental clarity, and spiritual awakening.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#11835;</div>
+                <div class="svc-name">Power Ball</div>
+                <p class="svc-desc">Harness concentrated healing energy formed into a powerful sphere of light to target specific areas of physical or emotional imbalance for rapid and deep energetic restoration.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#10039;</div>
+                <div class="svc-name">Magic Jar Candles</div>
+                <p class="svc-desc">Sacred rituals using intention-infused candles and blessed jars to manifest your desires, attract love and abundance, and gently dissolve energy blockages holding you back.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9835;</div>
+                <div class="svc-name">Hunkara with Halim</div>
+                <p class="svc-desc">A specialized healing practice combining sacred sound vibrations (Hunkara) with the healing properties of Halim seeds for profound energetic cleansing and physical restoration.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9830;</div>
+                <div class="svc-name">Tarot Card Reading</div>
+                <p class="svc-desc">Gain clarity, direction, and empowering insights through the ancient wisdom of tarot, illuminating your path forward in love, career, relationships, and all areas of life.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9903;</div>
+                <div class="svc-name">Salt Cleansing Rituals</div>
+                <p class="svc-desc">Utilize the purifying power of sacred salt to cleanse your home, aura, and energy field of all negative vibrations, creating a sanctuary of light, peace, and positive energy.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#9685;</div>
+                <div class="svc-name">Pendulum Dowsing</div>
+                <p class="svc-desc">Receive clear, accurate answers to your deepest questions through the ancient art of pendulum dowsing. Whether about health, relationships, career, or life decisions — let the pendulum guide you to your truth.</p>
+            </div>
+            <div class="svc-card fade-up">
+                <div class="svc-icon">&#10050;</div>
+                <div class="svc-name">Zibu Symbols</div>
+                <p class="svc-desc">Harness the angelic language of Zibu symbols — sacred geometric designs channeled from the angelic realm — to attract abundance, love, healing, and positive transformation into every area of your life.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONSULTATION ============ -->
+<section id="consultation">
+    <div class="sec-inner">
+        <div class="sec-hd fade-up">
+            <span class="sec-tag">Book a Session</span>
+            <h2 class="sec-title">Simple <em>Transparent</em> Pricing</h2>
+            <div class="divider"></div>
+            <p class="sec-desc">Choose the session that suits your healing needs. All sessions are personal, compassionate, and tailored just for you.</p>
+        </div>
+        <div class="price-grid">
+            <div class="price-card fade-up">
+                <div class="price-icon">&#9733;</div>
+                <div class="price-lbl">Starter Session</div>
+                <div class="price-amt"><span class="cur">&#8377;</span>199</div>
+                <div class="price-dur">30 Minutes</div>
+                <ul class="price-feats">
+                    <li>One-on-one personal consultation</li>
+                    <li>Energy assessment &amp; chakra check</li>
+                    <li>Focused healing on key concern</li>
+                    <li>Post-session guidance shared</li>
+                    <li>Via phone / WhatsApp / video call</li>
+                </ul>
+                <a class="btn-book" href="https://wa.me/918319479345?text=Hi%20Shilpa!%20I%20would%20like%20to%20book%20a%2030-minute%20healing%20session%20for%20%E2%82%B9199." target="_blank">Book Now</a>
+            </div>
+            <div class="price-card featured fade-up">
+                <div class="price-icon">&#9733;&#9733;</div>
+                <div class="price-lbl">Full Healing Session</div>
+                <div class="price-amt"><span class="cur">&#8377;</span>299</div>
+                <div class="price-dur">60 Minutes</div>
+                <ul class="price-feats">
+                    <li>Deep-dive one-on-one consultation</li>
+                    <li>Full aura &amp; chakra analysis</li>
+                    <li>Multi-modality healing treatment</li>
+                    <li>Personalized healing prescription</li>
+                    <li>Follow-up support &amp; guidance</li>
+                    <li>Via phone / WhatsApp / video call</li>
+                </ul>
+                <a class="btn-book" href="https://wa.me/918319479345?text=Hi%20Shilpa!%20I%20would%20like%20to%20book%20a%201-hour%20full%20healing%20session%20for%20%E2%82%B9299." target="_blank">Book Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+    <div class="sec-inner">
+        <div class="sec-hd fade-up">
+            <span class="sec-tag">Client Stories</span>
+            <h2 class="sec-title">Healing <em>Transformations</em></h2>
+            <div class="divider"></div>
+            <p class="sec-desc">Real experiences from hearts that have been touched and transformed through Shilpa's healing work.</p>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card fade-up">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testi-text">"Shilpa's Reiki session was truly transformative. I came in with so much anxiety and left feeling completely at peace. Her energy is gentle yet incredibly powerful. I have been sleeping better and feeling lighter ever since."</p>
+                <div class="testi-auth">
+                    <div class="auth-av">P</div>
+                    <div>
+                        <div class="auth-name">Priya Sharma</div>
+                        <div class="auth-from">Mumbai</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card fade-up">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testi-text">"The chakra balancing session truly opened something in me. Shilpa identified blocks I did not even know I had. After just two sessions I felt lighter, clearer, and more hopeful about life. A truly gifted healer."</p>
+                <div class="testi-auth">
+                    <div class="auth-av">R</div>
+                    <div>
+                        <div class="auth-name">Rahul Mehta</div>
+                        <div class="auth-from">Delhi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card fade-up">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testi-text">"I was skeptical at first but Shilpa's tarot reading was so accurate and compassionate. Her Angel Healing left me feeling deeply protected and loved. I have recommended her to my entire family. Truly blessed."</p>
+                <div class="testi-auth">
+                    <div class="auth-av">A</div>
+                    <div>
+                        <div class="auth-name">Ananya Joshi</div>
+                        <div class="auth-from">Pune</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+    <div class="sec-inner">
+        <div class="sec-hd fade-up">
+            <span class="sec-tag">Reach Out</span>
+            <h2 class="sec-title">Begin Your <em>Healing</em> Journey</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-left fade-up">
+                <div>
+                    <h2>Let's Connect &amp;<br><em>Start Healing</em></h2>
+                    <p style="margin-top:16px;">Whether you have questions, want to book a session, or simply need guidance — I am here for you. Reach out through any channel that feels right and I will respond with love and care.</p>
+                </div>
+                <div class="cinfo">
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon">&#9742;</div>
+                        <div>
+                            <div class="cinfo-lbl">Phone / WhatsApp</div>
+                            <a class="cinfo-val" href="tel:+918319479345">+91 83194 79345</a>
+                        </div>
+                    </div>
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon">&#9993;</div>
+                        <div>
+                            <div class="cinfo-lbl">Email</div>
+                            <a class="cinfo-val" href="mailto:heavenlyaura1176@gmail.com">heavenlyaura1176@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon">&#9999;</div>
+                        <div>
+                            <div class="cinfo-lbl">Instagram</div>
+                            <a class="cinfo-val" href="https://www.instagram.com/heavenly.aura1176" target="_blank">@heavenly.aura1176</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-row">
+                    <a class="social-pill" href="https://wa.me/918319479345" target="_blank">
+                        <span>&#128172;</span> WhatsApp
+                    </a>
+                    <a class="social-pill" href="https://www.instagram.com/heavenly.aura1176" target="_blank">
+                        <span>&#128247;</span> Instagram
+                    </a>
+                    <a class="social-pill" href="mailto:heavenlyaura1176@gmail.com">
+                        <span>&#9993;</span> Email
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form fade-up">
+                <div class="form-title">Send a Message</div>
+                <form id="contactForm" onsubmit="handleForm(event)">
+                    <div class="form-row">
+                        <div class="form-grp">
+                            <label>Your Name</label>
+                            <input type="text" id="f-name" placeholder="Full name" required>
+                        </div>
+                        <div class="form-grp">
+                            <label>Phone Number</label>
+                            <input type="tel" id="f-phone" placeholder="+91 00000 00000">
+                        </div>
+                    </div>
+                    <div class="form-grp">
+                        <label>Email Address</label>
+                        <input type="email" id="f-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-grp">
+                        <label>Service Interested In</label>
+                        <select id="f-service">
+                            <option value="">Select a service...</option>
+                            <option>Reiki Healing</option>
+                            <option>Lama Fera Healing</option>
+                            <option>Angel Healing</option>
+                            <option>Aura Cleansing</option>
+                            <option>Chakra Balancing</option>
+                            <option>Power Ball</option>
+                            <option>Magic Jar Candles</option>
+                            <option>Hunkara with Halim</option>
+                            <option>Tarot Card Reading</option>
+                            <option>Salt Cleansing Rituals</option>
+                            <option>Pendulum Dowsing</option>
+                            <option>Zibu Symbols</option>
+                            <option>General Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-grp">
+                        <label>Your Message</label>
+                        <textarea id="f-msg" placeholder="Tell me a little about what you are going through or what you are seeking healing for..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                    <div class="form-success" id="formSuccess">
+                        Thank you for reaching out! Shilpa will connect with you very shortly.<br>Sending you love and healing light.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo">Heavenly Aura Creations</div>
+                <p class="footer-tagline">Bringing light, healing, and transformation to souls in need.<br>Your journey to wholeness starts here.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Reiki Healing</a></li>
+                    <li><a href="#services">Lama Fera</a></li>
+                    <li><a href="#services">Angel Healing</a></li>
+                    <li><a href="#services">Chakra Balancing</a></li>
+                    <li><a href="#services">Tarot Reading</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Shilpa</a></li>
+                    <li><a href="#consultation">Book a Session</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+918319479345">+91 83194 79345</a></li>
+                    <li><a href="mailto:heavenlyaura1176@gmail.com">heavenlyaura1176@gmail.com</a></li>
+                    <li><a href="https://www.instagram.com/heavenly.aura1176" target="_blank">@heavenly.aura1176</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bot">
+            <p>&copy; 2025 Heavenly Aura Creations. All rights reserved.</p>
+            <p>Crafted with love, light &amp; healing intention.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ---- Loader ----
+    window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('loader').classList.add('hidden'), 900);
+    });
+
+    // ---- Navbar scroll ----
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ---- Hamburger ----
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+        ham.classList.toggle('active');
+        mob.classList.toggle('open');
+    });
+    document.querySelectorAll('.mm-link').forEach(a => {
+        a.addEventListener('click', () => {
+            ham.classList.remove('active');
+            mob.classList.remove('open');
+        });
+    });
+
+    // ---- Smooth scroll ----
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ---- Fade-up animations ----
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    // ---- Contact form ----
+    function handleForm(e) {
+        e.preventDefault();
+        const name    = document.getElementById('f-name').value;
+        const phone   = document.getElementById('f-phone').value;
+        const email   = document.getElementById('f-email').value;
+        const service = document.getElementById('f-service').value;
+        const msg     = document.getElementById('f-msg').value;
+
+        const text = `Hi Shilpa! I found you on Heavenly Aura Creations website.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Email:* ${encodeURIComponent(email)}%0A*Service:* ${encodeURIComponent(service || 'Not specified')}%0A*Message:* ${encodeURIComponent(msg)}`;
+
+        window.open(`https://wa.me/918319479345?text=${text}`, '_blank');
+
+        const success = document.getElementById('formSuccess');
+        success.style.display = 'block';
+        document.getElementById('contactForm').reset();
+        setTimeout(() => { success.style.display = 'none'; }, 5500);
+    }
+</script>
+</body>
+</html>
